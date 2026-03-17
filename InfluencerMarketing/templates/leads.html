@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Leads - Konnectr{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0"><i class="fas fa-users me-2"></i>Lead Management</h2>
+                <a href="{{ url_for('export_leads') }}" class="btn btn-success">
+                    <i class="fas fa-download me-2"></i>Export CSV
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-light">
+            <h5 class="mb-0"><i class="fas fa-filter me-2"></i>Filter Leads</h5>
+        </div>
+        <div class="card-body">
+            <form method="GET" action="{{ url_for('leads') }}" class="row g-3">
+                <div class="col-md-3">
+                    <label for="campaign" class="form-label">Campaign</label>
+                    <select class="form-select" id="campaign" name="campaign">
+                        <option value="">All Campaigns</option>
+                        {% for campaign in campaigns %}
+                        <option value="{{ campaign.id }}" {% if request.args.get('campaign')|string == campaign.id|string %}selected{% endif %}>{{ campaign.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="source" class="form-label">Source</label>
+                    <select class="form-select" id="source" name="source">
+                        <option value="">All Sources</option>
+                        {% for src in sources %}
+                        <option value="{{ src }}" {% if request.args.get('source') == src %}selected{% endif %}>{{ src|title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="search" class="form-label">Search</label>
+                    <input type="text" class="form-control" id="search" name="search" 
+                           value="{{ request.args.get('search', '') }}" placeholder="Name or email...">
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-search me-1"></i>Filter
+                    </button>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <a href="{{ url_for('leads') }}" class="btn btn-outline-secondary w-100">Clear</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Leads Table -->
+    {% if leads %}
+    <div class="card shadow-sm">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">All Leads ({{ leads|length }})</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Campaign</th>
+                            <th>Source</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for lead in leads %}
+                        <tr>
+                            <td><strong>{{ lead.name }}</strong></td>
+                            <td>{{ lead.email }}</td>
+                            <td>{{ lead.phone or '-' }}</td>
+                            <td><span class="badge bg-secondary">{{ lead.campaign_name }}</span></td>
+                            <td>
+                                {% if lead.source == 'instagram' %}
+                                <span class="badge bg-danger"><i class="fab fa-instagram me-1"></i>Instagram</span>
+                                {% elif lead.source == 'facebook' %}
+                                <span class="badge bg-primary"><i class="fab fa-facebook me-1"></i>Facebook</span>
+                                {% elif lead.source == 'twitter' %}
+                                <span class="badge bg-info"><i class="fab fa-twitter me-1"></i>Twitter</span>
+                                {% else %}
+                                <span class="badge bg-light text-dark">{{ lead.source|title }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="badge bg-{{ 'success' if lead.status == 'converted' else ('info' if lead.status == 'contacted' else ('warning' if lead.status == 'qualified' else 'secondary')) }}">
+                                    {{ lead.status }}
+                                </span>
+                            </td>
+                            <td><small>{{ lead.created_at[:10] }}</small></td>
+                            <td>
+                                <form method="POST" action="{{ url_for('update_lead', lead_id=lead.id) }}" class="d-flex gap-1">
+                                    <select class="form-select form-select-sm" name="status" style="width: auto;">
+                                        <option value="new" {% if lead.status == 'new' %}selected{% endif %}>New</option>
+                                        <option value="contacted" {% if lead.status == 'contacted' %}selected{% endif %}>Contacted</option>
+                                        <option value="qualified" {% if lead.status == 'qualified' %}selected{% endif %}>Qualified</option>
+                                        <option value="converted" {% if lead.status == 'converted' %}selected{% endif %}>Converted</option>
+                                        <option value="lost" {% if lead.status == 'lost' %}selected{% endif %}>Lost</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center">
+        <i class="fas fa-info-circle display-4 d-block mb-3"></i>
+        <h5>No leads found</h5>
+        <p>Share your campaign lead forms to start collecting leads!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

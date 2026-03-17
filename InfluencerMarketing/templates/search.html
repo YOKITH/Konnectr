@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Discover Elite Creators - Konnectr{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row align-items-center mb-5 animate-up">
+        <div class="col-lg-8">
+            <h1 class="fw-bold h2 mb-1">Discover Talent</h1>
+            <p class="text-muted">Find the perfect creator match for your next campaign across the network.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+            <p class="text-muted small mb-0"><span class="badge bg-primary-subtle text-primary me-2">{{ influencers|length }}</span> Verified Creators Online</p>
+        </div>
+    </div>
+
+    <!-- Modern Filter Bar -->
+    <div class="card border-0 shadow-sm p-4 mb-5 animate-up" style="border-radius: 24px; animation-delay: 0.1s;">
+        <form method="GET" action="{{ url_for('search_influencers') }}" class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label small fw-bold text-muted text-uppercase">Niche Category</label>
+                <select class="form-select border-0 bg-light" name="category" style="height: 50px; border-radius: 12px;">
+                    <option value="">All Specializations</option>
+                    {% for cat in ["Fashion", "Technology", "Food", "Travel", "Fitness", "Gaming", "Beauty", "Lifestyle", "Education", "Business", "Entertainment"] %}
+                        <option value="{{ cat }}" {% if request.args.get('category') == cat %}selected{% endif %}>{{ cat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-bold text-muted text-uppercase">Minimum Reach</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-0" style="border-radius: 12px 0 0 12px;"><i class="fas fa-users text-muted small"></i></span>
+                    <input type="number" class="form-control border-0 bg-light" name="min_followers" value="{{ request.args.get('min_followers', '') }}" placeholder="10,000+" style="height: 50px; border-radius: 0 12px 12px 0;">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-bold text-muted text-uppercase">Budget Cap (₹)</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-0" style="border-radius: 12px 0 0 12px;"><i class="fas fa-indian-rupee-sign text-muted small"></i></span>
+                    <input type="number" class="form-control border-0 bg-light" name="max_followers" value="{{ request.args.get('max_followers', '') }}" placeholder="Any" style="height: 50px; border-radius: 0 12px 12px 0;">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary w-100 shadow-sm" style="height: 50px;">
+                    <i class="fas fa-filter-list me-2"></i>Apply Talent Filters
+                </button>
+            </div>
+        </form>
+    </div>
+
+    {% if influencers %}
+    <div class="row g-4 animate-up" style="animation-delay: 0.2s;">
+        {% for influencer in influencers %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card border-0 shadow-sm h-100 overflow-hidden" style="border-radius: 24px;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="user-avatar-placeholder me-3" style="width: 60px; height: 60px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 18px; display: flex; align-items: center; justify-content: center; color: white;">
+                            <i class="fas fa-user-astronaut fa-2x opacity-50"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0">{{ influencer.name }}</h5>
+                            <span class="badge bg-primary-subtle text-primary mt-1">{{ influencer.category or 'Global Specialist' }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="row g-3 mb-4">
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded-4">
+                                <div class="text-primary fw-bold h5 mb-0">{{ "{:,}".format(influencer.followers or 0) }}</div>
+                                <small class="text-muted text-uppercase letter-spacing-1" style="font-size: 0.65rem;">Reach</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 bg-light rounded-4">
+                                <div class="text-success fw-bold h5 mb-0">{{ influencer.engagement or 0 }}%</div>
+                                <small class="text-muted text-uppercase letter-spacing-1" style="font-size: 0.65rem;">Engagement</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-muted small mb-0">{{ (influencer.bio or 'Leading creator in their category with a highly engaged global audience ready for brand partnerships.')[:120] }}...</p>
+                </div>
+                <div class="card-footer border-0 bg-white p-4 pt-0">
+                    <a href="{{ url_for('view_influencer', influencer_id=influencer.user_id) }}" class="btn btn-outline-primary w-100 py-2" style="border-radius: 12px; border-width: 2px;">
+                        <i class="fas fa-bolt-lightning me-2"></i>Collaborate
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="p-5 text-center animate-up" style="animation-delay: 0.2s;">
+        <div class="mb-4 text-muted opacity-25"><i class="fas fa-user-magnifying-glass fa-5x"></i></div>
+        <h3 class="fw-bold">No Matches Found</h3>
+        <p class="text-muted">Adjust your niche or follower filters to discover more talent.</p>
+        <a href="{{ url_for('search_influencers') }}" class="btn btn-light mt-3">Reset All Filters</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

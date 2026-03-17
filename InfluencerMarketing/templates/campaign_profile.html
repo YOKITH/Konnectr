@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}{{ campaign.name }} - Campaign Profile{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <!-- Campaign Header -->
+        <div class="col-12 mb-4">
+            <div class="card border-0 shadow-lg overflow-hidden animate-up" style="border-radius: 24px; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); color: white;">
+                <div class="card-body p-4 p-md-5">
+                    <div class="row align-items-center">
+                        <div class="col-auto mb-3 mb-md-0">
+                            <div class="bg-white rounded-circle d-flex align-items-center justify-content-center shadow" style="width: 100px; height: 100px;">
+                                <i class="fas fa-bullhorn fa-3x text-primary"></i>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="d-flex align-items-center gap-3 mb-2 flex-wrap">
+                                <h1 class="h2 fw-bold mb-0">{{ campaign.name }}</h1>
+                                <span class="badge bg-white text-primary px-3 py-2 rounded-pill shadow-sm">
+                                    <i class="fas fa-tag me-1"></i>{{ campaign.category }}
+                                </span>
+                            </div>
+                            <p class="lead mb-0 opacity-75">By {{ campaign.company_name }}</p>
+                        </div>
+                        <div class="col-md-auto mt-4 mt-md-0">
+                            {% if session.role == 'influencer' %}
+                             <button class="btn btn-light btn-lg px-4 rounded-pill shadow-sm fw-bold text-primary" disabled>
+                                <i class="fas fa-paper-plane me-2"></i>Apply for Campaign
+                             </button>
+                             <small class="d-block mt-2 opacity-75 text-center">Invites Only</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Left Column: Details -->
+        <div class="col-lg-8">
+            <div class="card glass shadow-sm mb-4 border-0 animate-up" style="animation-delay: 0.1s; border-radius: 20px;">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-4 d-flex align-items-center">
+                        <i class="fas fa-align-left text-primary me-2"></i>Campaign Description
+                    </h4>
+                    <p class="text-muted" style="line-height: 1.8; font-size: 1.1rem;">
+                        {{ campaign.description or 'No description provided.' }}
+                    </p>
+                    
+                    <hr class="my-4 opacity-10">
+                    
+                    <h4 class="fw-bold mb-3 d-flex align-items-center">
+                        <i class="fas fa-list-check text-success me-2"></i>Requirements
+                    </h4>
+                    <p class="text-muted bg-light p-3 rounded-4">
+                        {{ campaign.requirements or 'No specific requirements listed.' }}
+                    </p>
+                </div>
+            </div>
+            
+            {% if campaign.social_link %}
+            <div class="card glass shadow-sm mb-4 border-0 animate-up" style="animation-delay: 0.2s; border-radius: 20px;">
+                <div class="card-body p-4 text-center">
+                    <h5 class="fw-bold mb-3">Official Campaign Social Page</h5>
+                    <a href="{{ campaign.social_link }}" target="_blank" class="btn btn-outline-primary px-5 py-3 rounded-pill fw-bold">
+                        <i class="fab fa-instagram me-2"></i>Visit Social Media Page
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Right Column: Stats & Meta -->
+        <div class="col-lg-4">
+            <div class="card glass shadow-sm border-0 animate-up" style="animation-delay: 0.3s; border-radius: 20px;">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-4">Campaign Overview</h5>
+                    
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="stat-icon-sm bg-primary-subtle text-primary rounded-3 me-3">
+                            <i class="fas fa-indian-rupee-sign"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted small mb-0">Total Budget</p>
+                            <p class="fw-bold h5 mb-0">₹{{ "%.0f"|format(campaign.budget) }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="stat-icon-sm bg-success-subtle text-success rounded-3 me-3">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted small mb-0">Duration</p>
+                            <p class="fw-bold mb-0">{{ campaign.start_date }} - {{ campaign.end_date }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="stat-icon-sm bg-info-subtle text-info rounded-3 me-3">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <p class="text-muted small mb-0">Status</p>
+                            <span class="badge bg-{{ 'success' if campaign.status == 'active' else 'secondary' }} rounded-pill">
+                                {{ campaign.status | upper }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info rounded-4 border-0 mb-0 shadow-sm" style="background: rgba(99, 102, 241, 0.05); border: 1px solid rgba(99, 102, 241, 0.1) !important;">
+                        <p class="small mb-0 text-muted"> <i class="fas fa-info-circle me-1"></i> This campaign is managed by <strong>{{ campaign.company_name }}</strong> through the Konnectr platform.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card glass shadow-sm border-0 mt-4 animate-up" style="animation-delay: 0.4s; border-radius: 20px;">
+                <div class="card-body p-4 text-center">
+                    <p class="text-muted mb-3">Share this campaign</p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button class="btn btn-light btn-sm rounded-circle p-2" title="Copy Link"><i class="fas fa-link p-2"></i></button>
+                        <button class="btn btn-light btn-sm rounded-circle p-2" title="Twitter"><i class="fab fa-twitter p-2"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

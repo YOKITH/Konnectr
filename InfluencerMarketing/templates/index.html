@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section py-5 mb-5">
+    <div class="container py-lg-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6 animate-up">
+                <span class="badge bg-primary-subtle text-primary mb-3 px-3 py-2" style="background: rgba(99, 102, 241, 0.1) !important;">
+                    <i class="fas fa-sparkles me-2"></i>The Future of Brand Growth
+                </span>
+                <h1 class="display-3 fw-bold mb-4" style="letter-spacing: -2px; line-height: 1.1;">Scale Your Brand with <span class="text-primary text-gradient">Creator Power</span></h1>
+                <p class="lead text-muted mb-5 pe-lg-5">Connect with high-impact influencers, manage data-driven campaigns, and turn engagement into revenue. All in one seamless ecosystem.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    {% if not session.user_id %}
+                        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-4 shadow-lg">Get Started <i class="fas fa-arrow-right ms-2 small"></i></a>
+                        <a href="{{ url_for('login') }}" class="btn btn-outline-secondary btn-lg px-4 border-2">Login</a>
+                    {% else %}
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg px-4 shadow-lg">Go to Dashboard <i class="fas fa-arrow-right ms-2 small"></i></a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block text-center animate-up" style="animation-delay: 0.2s;">
+                <div class="hero-visual position-relative">
+                    <div class="glass-orb position-absolute bg-primary rounded-circle opacity-10" style="width: 400px; height: 400px; filter: blur(80px); top: -50px; left: 50px;"></div>
+                    <div class="main-card glass p-5 position-relative" style="border-radius: 40px; transform: rotate(2deg); box-shadow: var(--shadow-lg);">
+                        <i class="fas fa-rocket fa-8x text-primary opacity-25"></i>
+                        <div class="mt-4">
+                            <h4 class="fw-bold mb-0">98% Reach</h4>
+                            <p class="text-muted small mb-0">Campaign Effectiveness</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mb-5 py-5">
+    <div class="text-center mb-5 animate-up">
+        <h2 class="fw-bold h1 mb-3">Two Sides, <span class="text-primary">One Mission</span></h2>
+        <p class="text-muted max-w-600 mx-auto">Empowering both brands and creators to build meaningful, profitable partnerships through transparency and technology.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6 animate-up" style="animation-delay: 0.3s;">
+            <div class="card h-100 p-4 p-lg-5 border-0 shadow-sm">
+                <div class="stat-icon mb-4" style="background: rgba(99, 102, 241, 0.1); color: var(--primary);">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3 class="fw-bold mb-3">For Companies</h3>
+                <p class="text-muted mb-4">Streamline your entire marketing funnel. From influencer discovery to lead management and ROI tracking.</p>
+                <ul class="list-unstyled text-muted mb-4">
+                    <li class="mb-3 d-flex align-items-center"><i class="fas fa-circle-check text-success me-2"></i> Discover & Vet Creators</li>
+                    <li class="mb-3 d-flex align-items-center"><i class="fas fa-circle-check text-success me-2"></i> Real-time Analytics Dashboard</li>
+                    <li class="mb-3 d-flex align-items-center"><i class="fas fa-circle-check text-success me-2"></i> Professional Lead CRM</li>
+                </ul>
+                <a href="{{ url_for('register') }}" class="btn btn-outline-primary mt-auto py-3">Register as Brand</a>
+            </div>
+        </div>
+        <div class="col-md-6 animate-up" style="animation-delay: 0.4s;">
+            <div class="card h-100 p-4 p-lg-5 border-0 shadow-sm">
+                <div class="stat-icon mb-4" style="background: rgba(139, 92, 246, 0.1); color: var(--accent);">
+                    <i class="fas fa-star-exclamation"></i>
+                </div>
+                <h3 class="fw-bold mb-3">For Influencers</h3>
+                <p class="text-muted mb-4">You create, we handle the rest. Showcase your metrics and get discovered by world-class brands waiting to partner with you.</p>
+                <ul class="list-unstyled text-muted mb-4">
+                    <li class="mb-3 d-flex align-items-center"><i class="fas fa-circle-check text-success me-2" style="color: var(--accent) !important;"></i> Showcase Professional Portfolio</li>
+                    <li class="mb-3 d-flex align-items-center"><i class="fas fa-circle-check text-success me-2" style="color: var(--accent) !important;"></i> Control Your Pricing</li>
+                    <li class="mb-3 d-flex align-items-center"><i class="fas fa-circle-check text-success me-2" style="color: var(--accent) !important;"></i> Manage Collaboration Requests</li>
+                </ul>
+                <a href="{{ url_for('register') }}" class="btn btn-outline-primary mt-auto py-3" style="border-color: var(--accent); color: var(--accent);">Join as Creator</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="cta-section py-5 mt-5 position-relative overflow-hidden" style="background: var(--primary); border-radius: 40px; margin: 0 1rem;">
+    <div class="position-absolute top-0 start-0 w-100 h-100 opacity-10" style="background: url('https://www.transparenttextures.com/patterns/cubes.png');"></div>
+    <div class="container text-center py-5 position-relative z-index-1">
+        <h2 class="fw-bold text-white mb-4 h1">Ready to join the network?</h2>
+        <p class="text-white opacity-75 mb-5 lead">Join 2,000+ brands and creators already scaling on Konnectr.</p>
+        <a href="{{ url_for('register') }}" class="btn btn-light btn-lg px-5 shadow-lg py-3 fw-bold text-primary">Get Started Now</a>
+    </div>
+</div>
+{% endblock %}

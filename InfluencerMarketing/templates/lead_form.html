@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Lead Form - Konnectr{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4 class="mb-0"><i class="fas fa-bullhorn me-2"></i>{{ campaign.name }}</h4>
+                    <small>Interested in this campaign? Fill out the form below!</small>
+                    {% if source and source != 'direct' %}
+                    <div class="mt-2">
+                        <span class="badge bg-light text-dark">
+                            <i class="fab fa-instagram me-1"></i>via {{ source|title }}
+                        </span>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('lead_form', campaign_id=campaign.id, source=source) }}">
+                        <!-- Hidden field to track lead source -->
+                        <input type="hidden" name="source" value="{{ source }}">
+                        
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Your Name *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                <input type="text" class="form-control" id="name" name="name" required 
+                                       placeholder="Enter your full name">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                <input type="email" class="form-control" id="email" name="email" required
+                                       placeholder="your@email.com">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                <input type="tel" class="form-control" id="phone" name="phone"
+                                       placeholder="+1 (555) 123-4567">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" name="message" rows="3" 
+                                      placeholder="Tell us about your interest in this campaign..."></textarea>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>Submit Interest
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <p class="text-muted small">Powered by <strong>Konnectr</strong> - Influencer Marketing Platform</p>
+                {% if source == 'instagram' %}
+                <p class="text-muted small">
+                    <i class="fas fa-shield-alt me-1"></i>Your information is secure and will only be shared with {{ campaign.name }}
+                </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

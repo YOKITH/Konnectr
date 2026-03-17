@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Create Campaign - Konnectr{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4"><i class="fas fa-plus-circle me-2"></i>Create Campaign</h2>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('create_campaign') }}">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Campaign Name *</label>
+                            <input type="text" class="form-control" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" name="description" rows="4" 
+                                      placeholder="Describe your campaign goals, target audience, etc."></textarea>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="budget" class="form-label">Budget (₹)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-indian-rupee-sign"></i></span>
+                                    <input type="number" class="form-control" id="budget" name="budget" value="0">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="category" class="form-label">Category</label>
+                                <select class="form-select" id="category" name="category">
+                                    <option value="">Select Category</option>
+                                    <option value="Fashion">Fashion</option>
+                                    <option value="Technology">Technology</option>
+                                    <option value="Food">Food</option>
+                                    <option value="Travel">Travel</option>
+                                    <option value="Fitness">Fitness</option>
+                                    <option value="Gaming">Gaming</option>
+                                    <option value="Beauty">Beauty</option>
+                                    <option value="Lifestyle">Lifestyle</option>
+                                    <option value="Education">Education</option>
+                                    <option value="Business">Business</option>
+                                    <option value="Entertainment">Entertainment</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="start_date" class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="start_date" name="start_date">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="end_date" class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="end_date" name="end_date">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="social_link" class="form-label">Campaign Social Media Link (Instagram/YouTube/etc.)</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-link"></i></span>
+                                <input type="url" class="form-control" id="social_link" name="social_link" placeholder="https://instagram.com/yourcampaign">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="requirements" class="form-label">Requirements</label>
+                            <textarea class="form-control" id="requirements" name="requirements" rows="3" 
+                                      placeholder="Specific requirements for influencers (e.g., posts needed, content type, etc.)"></textarea>
+                        </div>
+                        
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-check-circle me-2"></i>Create Campaign
+                            </button>
+                            <a href="{{ url_for('campaigns') }}" class="btn btn-outline-secondary btn-lg">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Tips</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Be specific about goals</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Set realistic budget</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Define clear requirements</li>
+                        <li class="mb-0"><i class="fas fa-check-circle text-success me-2"></i>Set reasonable timeline</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

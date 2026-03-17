@@ -1,0 +1,478 @@
+# Konnectr - Influencer Marketing & Lead Management System
+
+A complete web-based solution for connecting brands with influencers and managing marketing campaigns.
+
+## 📋 Table of Contents
+
+1. [Introduction](#introduction)
+2. [System Requirements](#system-requirements)
+3. [Installation](#installation)
+4. [Project Structure](#project-structure)
+5. [Database Schema](#database-schema)
+6. [Features](#features)
+7. [User Guide](#user-guide)
+8. [System Architecture](#system-architecture)
+9. [ER Diagram](#er-diagram)
+10. [DFD Diagrams](#dfd-diagrams)
+
+---
+
+## Introduction
+
+**Konnectr** is a web-based Influencer Marketing and Lead Management System designed to bridge the gap between companies seeking marketing partners and social media influencers looking for collaboration opportunities.
+
+### Key Objectives
+- Connect brands with relevant influencers efficiently
+- Streamline campaign management and tracking
+- Generate and manage leads through integrated forms
+- Provide analytics and reporting for marketing ROI
+
+---
+
+## System Requirements
+
+### Software Requirements
+- **Server**: Apache (via XAMPP)
+- **Backend**: PHP 7.4 or higher
+- **Database**: MySQL 5.7 or higher
+- **Frontend**: HTML5, CSS3, Bootstrap 5
+
+### Hardware Requirements
+- **Processor**: 1.0 GHz or higher
+- **RAM**: 2 GB minimum
+- **Storage**: 500 MB for application files
+- **Network**: Internet connection for CDN resources
+
+---
+
+## Installation
+
+### Step 1: Install XAMPP
+1. Download XAMPP from [https://www.apachefriends.org](https://www.apachefriends.org)
+2. Install XAMPP with Apache and MySQL components
+3. Start Apache and MySQL services from XAMPP Control Panel
+
+### Step 2: Setup Project
+1. Extract the project files to `C:\xampp\htdocs\konnectr\`
+2. Ensure the folder structure is preserved
+
+### Step 3: Create Database
+1. Open browser and navigate to `http://localhost/phpmyadmin`
+2. Create a new database named `konnectr`
+3. Import the `konnectr.sql` file from the project root
+
+### Step 4: Configure Database Connection
+Edit `includes/db_config.php` if necessary:
+```php
+define('DB_HOST', 'localhost');
+define('DB_USERNAME', 'root');
+define('DB_PASSWORD', '');
+define('DB_NAME', 'konnectr');
+```
+
+### Step 5: Access Application
+Open browser and navigate to: `http://localhost/konnectr/`
+
+### Demo Accounts
+- **Admin**: admin@konnectr.com / admin123
+- **Company**: techcorp@example.com / company123
+- **Influencer**: sarah.j@example.com / influencer123
+
+---
+
+## Project Structure
+
+```
+konnectr/
+├── assets/
+│   ├── css/           # Stylesheets
+│   │   └── style.css
+│   ├── js/            # JavaScript files
+│   │   └── main.js
+│   ├── images/        # Static images
+│   └── uploads/       # User uploads
+│       └── profiles/  # Profile images
+├── includes/          # Shared PHP components
+│   ├── db_config.php  # Database configuration
+│   ├── session.php    # Session management
+│   ├── functions.php  # Utility functions
+│   ├── header.php     # Common header
+│   ├── footer.php     # Common footer
+│   ├── navbar.php     # Navigation bar
+│   └── sidebar.php    # Dashboard sidebar
+├── pages/
+│   ├── auth/          # Authentication pages
+│   │   ├── login.php
+│   │   ├── register.php
+│   │   └── logout.php
+│   ├── company/       # Company features
+│   │   ├── search.php
+│   │   └── view_influencer.php
+│   ├── influencer/    # Influencer features
+│   │   └── profile.php
+│   ├── campaigns/     # Campaign management
+│   │   ├── list.php
+│   │   ├── create.php
+│   │   ├── view.php
+│   │   ├── edit.php
+│   │   └── my_assignments.php
+│   ├── leads/         # Lead management
+│   │   ├── list.php
+│   │   └── form.php
+│   └── dashboard.php  # Main dashboard
+├── index.php          # Landing page
+├── konnectr.sql       # Database dump
+└── README.md          # This file
+```
+
+---
+
+## Database Schema
+
+### Tables Overview
+
+#### 1. users
+Stores all user accounts (companies, influencers, admins).
+
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT (PK) | Auto-increment ID |
+| full_name | VARCHAR(100) | User's full name |
+| email | VARCHAR(100) | Unique email address |
+| password | VARCHAR(255) | Hashed password |
+| phone | VARCHAR(20) | Contact phone |
+| role | ENUM | 'company', 'influencer', 'admin' |
+| status | ENUM | 'active', 'inactive', 'pending' |
+| created_at | TIMESTAMP | Account creation date |
+
+#### 2. influencer_profiles
+Detailed profile information for influencers.
+
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT (PK) | Auto-increment ID |
+| user_id | INT (FK) | Reference to users.id |
+| bio | TEXT | Influencer biography |
+| category | VARCHAR(50) | Content category |
+| follower_count | INT | Social media followers |
+| engagement_rate | DECIMAL(5,2) | Engagement percentage |
+| price_per_post | DECIMAL(10,2) | Price per post |
+| price_per_story | DECIMAL(10,2) | Price per story |
+| social_links | VARCHAR(255) | Various platform links |
+| profile_image | VARCHAR(255) | Profile image filename |
+| location | VARCHAR(100) | Geographic location |
+
+#### 3. campaigns
+Campaign information created by companies.
+
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT (PK) | Auto-increment ID |
+| company_id | INT (FK) | Reference to users.id |
+| campaign_name | VARCHAR(100) | Campaign name |
+| description | TEXT | Campaign details |
+| budget | DECIMAL(12,2) | Total budget |
+| start_date | DATE | Campaign start |
+| end_date | DATE | Campaign end |
+| status | ENUM | Campaign status |
+| category | VARCHAR(50) | Campaign category |
+| requirements | TEXT | Influencer requirements |
+
+#### 4. campaign_influencers
+Junction table linking campaigns to influencers.
+
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT (PK) | Auto-increment ID |
+| campaign_id | INT (FK) | Reference to campaigns.id |
+| influencer_id | INT (FK) | Reference to users.id |
+| status | ENUM | Assignment status |
+| agreed_price | DECIMAL(10,2) | Negotiated price |
+| notes | TEXT | Additional notes |
+
+#### 5. leads
+Lead information collected from public forms.
+
+| Column | Type | Description |
+|--------|------|-------------|
+| id | INT (PK) | Auto-increment ID |
+| campaign_id | INT (FK) | Optional campaign reference |
+| name | VARCHAR(100) | Lead name |
+| email | VARCHAR(100) | Lead email |
+| phone | VARCHAR(20) | Lead phone |
+| interest_category | VARCHAR(50) | Interest area |
+| status | ENUM | Lead status |
+| created_at | TIMESTAMP | Submission date |
+
+---
+
+## Features
+
+### For Companies
+- ✅ User registration and login
+- ✅ Create and manage marketing campaigns
+- ✅ Search and filter influencers by category, followers, engagement
+- ✅ View detailed influencer profiles
+- ✅ Invite influencers to campaigns
+- ✅ Campaign status tracking
+- ✅ Lead collection through customizable forms
+- ✅ Lead management with status tracking
+- ✅ CSV export of leads
+- ✅ Dashboard with statistics
+
+### For Influencers
+- ✅ User registration and login
+- ✅ Complete profile management
+- ✅ Add social media links and pricing
+- ✅ Upload profile image
+- ✅ View and manage campaign assignments
+- ✅ Accept or decline campaign invitations
+- ✅ Track campaign participation history
+- ✅ Dashboard with statistics
+
+### Admin Features
+- ✅ User management
+- ✅ Campaign oversight
+- ✅ System activity logs
+- ✅ Overall platform statistics
+
+---
+
+## User Guide
+
+### Company User Flow
+1. Register as a company
+2. Login to dashboard
+3. Create a marketing campaign
+4. Search for influencers by category/followers
+5. View influencer profiles
+6. Invite influencers to campaign
+7. Share lead form link
+8. Track leads in dashboard
+9. Export leads as CSV
+
+### Influencer User Flow
+1. Register as an influencer
+2. Complete profile with social links and pricing
+3. Upload profile image
+4. Wait for campaign invitations
+5. View invitations in "My Campaigns"
+6. Accept or decline invitations
+7. Participate in campaigns
+
+---
+
+## System Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                     PRESENTATION LAYER                       │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────────────────┐ │
+│  │   HTML5     │ │   CSS3      │ │   Bootstrap 5           │ │
+│  │  Structure  │ │  Styling    │ │  Components            │ │
+│  └─────────────┘ └─────────────┘ └─────────────────────────┘ │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                     BUSINESS LOGIC LAYER                     │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────────────────┐ │
+│  │    PHP      │ │   Session   │ │   Utility Functions     │ │
+│  │  Backend    │ │  Management │ │   (Validation, etc.)    │ │
+│  └─────────────┘ └─────────────┘ └─────────────────────────┘ │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────┐
+│                     DATA ACCESS LAYER                        │
+│  ┌─────────────┐ ┌─────────────┐ ┌─────────────────────────┐ │
+│  │   MySQL     │ │    PDO      │ │   SQL Queries           │ │
+│  │  Database   │ │  Interface  │ │   (CRUD Operations)     │ │
+│  └─────────────┘ └─────────────┘ └─────────────────────────┘ │
+└─────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## ER Diagram
+
+```
+┌─────────────┐         ┌──────────────────┐
+│    users    │         │influencer_profiles│
+├─────────────┤         ├──────────────────┤
+│ PK id       │────1:1──│ PK id            │
+│    full_name│         │ FK user_id       │
+│    email    │         │    category      │
+│    password │         │    follower_count│
+│    role     │         │    engagement    │
+│    status   │         │    price_per_post│
+│    created  │         │    social_links  │
+└─────────────┘         │    profile_image │
+        │               └──────────────────┘
+        │                        │
+        │1:N                     │
+        ▼                        │
+┌─────────────────┐              │
+│    campaigns    │              │
+├─────────────────┤              │
+│ PK id           │              │
+│ FK company_id   │              │
+│    campaign_name│              │
+│    description  │              │
+│    budget       │              │
+│    dates        │              │
+│    status       │              │
+└─────────────────┘              │
+        │                        │
+        │1:N                     │
+        ▼                        │
+┌─────────────────────────┐      │
+│   campaign_influencers  │      │
+├─────────────────────────┤      │
+│ PK id                   │      │
+│ FK campaign_id          │      │
+│ FK influencer_id────────┼──────┘
+│    status               │   1:N
+│    agreed_price         │
+│    notes                │
+└─────────────────────────┘
+        │
+        │
+        ▼
+┌─────────────────┐
+│      leads      │
+├─────────────────┤
+│ PK id           │
+│ FK campaign_id  │
+│    name         │
+│    email        │
+│    phone        │
+│    interest_cat │
+│    status       │
+└─────────────────┘
+```
+
+---
+
+## DFD Diagrams
+
+### DFD Level 0 (Context Diagram)
+
+```
+                    ┌─────────────────────┐
+                    │   External          │
+                    │   Entities          │
+                    │                     │
+                    │  ┌───────────────┐  │
+                    │  │   Company     │  │
+                    │  └───────┬───────┘  │
+                    │          │            │
+                    │  ┌───────▼───────┐  │
+                    │  │   Influencer  │  │
+                    │  └───────┬───────┘  │
+                    │          │            │
+                    │  ┌───────▼───────┐  │
+                    │  │   Visitor     │  │
+                    │  └───────────────┘  │
+                    └──────────┬──────────┘
+                               │
+              ┌────────────────┼────────────────┐
+              │                │                │
+              │    ┌───────────▼───────────┐    │
+              │    │                       │    │
+              │    │   KONNECTR SYSTEM     │    │
+              │    │                       │    │
+              │    │  Influencer Marketing │    │
+              │    │  & Lead Management    │    │
+              │    │                       │    │
+              │    └───────────┬───────────┘    │
+              │                │                │
+              └────────────────┼────────────────┘
+                               │
+                    ┌──────────▼──────────┐
+                    │      Data Store     │
+                    │       MySQL DB        │
+                    └─────────────────────┘
+```
+
+### DFD Level 1
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                        KONNECTR SYSTEM                               │
+│                                                                      │
+│   ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐      │
+│   │  User    │    │Influencer│    │ Campaign │    │  Lead    │      │
+│   │ Auth     │    │ Profile  │    │ Management      │    │      │
+│   │ Process  │    │ Process  │    │ Process  │    │ Process  │      │
+│   └────┬─────┘    └────┬─────┘    └────┬─────┘    └────┬─────┘      │
+│        │               │               │               │              │
+│        │               │               │               │              │
+│        ▼               ▼               ▼               ▼              │
+│   ┌──────────────────────────────────────────────────────────┐      │
+│   │                    MySQL Database                         │      │
+│   │  ┌────────┐ ┌────────────┐ ┌──────────┐ ┌────────────┐   │      │
+│   │  │ users  │ │ influencer │ │ campaigns│ │   leads    │   │      │
+│   │  │        │ │ _profiles  │ │          │ │            │   │      │
+│   │  └────────┘ └────────────┘ └──────────┘ └────────────┘   │      │
+│   └──────────────────────────────────────────────────────────┘      │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Troubleshooting
+
+### Common Issues
+
+1. **Database Connection Error**
+   - Verify MySQL is running in XAMPP Control Panel
+   - Check database credentials in `includes/db_config.php`
+   - Ensure database `konnectr` exists
+
+2. **404 Page Not Found**
+   - Verify project is in correct XAMPP htdocs folder
+   - Check URL case sensitivity
+   - Ensure Apache mod_rewrite is enabled
+
+3. **Upload Issues**
+   - Check `assets/uploads/profiles/` folder permissions
+   - Verify PHP upload limits in `php.ini`
+   - Ensure file size is under 2MB
+
+4. **CSS/JS Not Loading**
+   - Check internet connection (CDN resources)
+   - Clear browser cache
+   - Verify file paths are correct
+
+---
+
+## Security Considerations
+
+- Passwords are hashed using `password_hash()` with bcrypt
+- Prepared statements prevent SQL injection
+- Input sanitization prevents XSS attacks
+- Session management with secure settings
+- File upload validation for images only
+- Form validation on both client and server side
+
+---
+
+## License
+
+This project is for educational purposes. Free to use and modify for academic projects.
+
+---
+
+## Contact & Support
+
+For issues or questions:
+- Email: support@konnectr.com
+- GitHub: github.com/konnectr/project
+
+---
+
+**Project developed for Final Year Undergraduate Program**
+**© 2024 Konnectr - All Rights Reserved**
+#   K o n n e c t r  
+ 

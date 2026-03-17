@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Join Konnectr - Creator & Brand Registration{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-lg-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 animate-up">
+            <div class="card border-0 shadow-lg p-4 p-md-5" style="border-radius: 30px;">
+                <div class="text-center mb-5">
+                    <div class="brand-icon mx-auto mb-4" style="width: 64px; height: 64px; background: rgba(99, 102, 241, 0.1); border-radius: 20px; display: flex; align-items: center; justify-content: center; color: var(--primary);">
+                        <i class="fas fa-user-plus fa-2x"></i>
+                    </div>
+                    <h2 class="fw-bold mb-2">Create Your Account</h2>
+                    <p class="text-muted">Choose your path in the ecosystem</p>
+                </div>
+
+                <form method="POST" action="{{ url_for('register') }}">
+                    <div class="mb-5">
+                        <label class="form-label small fw-bold text-muted text-uppercase d-block mb-3">Registering as</label>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <input type="radio" class="btn-check" name="role" id="company" value="company" checked autocomplete="off">
+                                <label class="btn btn-outline-primary w-100 py-3 d-flex flex-column align-items-center gap-2" for="company" style="border-radius: 16px; border-width: 2px;">
+                                    <i class="fas fa-building fa-lg"></i>
+                                    <span>Brand</span>
+                                </label>
+                            </div>
+                            <div class="col-6">
+                                <input type="radio" class="btn-check" name="role" id="influencer" value="influencer" autocomplete="off">
+                                <label class="btn btn-outline-primary w-100 py-3 d-flex flex-column align-items-center gap-2" for="influencer" style="border-radius: 16px; border-width: 2px;">
+                                    <i class="fas fa-star fa-lg"></i>
+                                    <span>Creator</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted text-uppercase">Public Name / Brand Title</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0" style="border-radius: 12px 0 0 12px;"><i class="fas fa-signature text-muted"></i></span>
+                            <input type="text" name="name" class="form-control bg-light border-0" placeholder="e.g. Acme Studio" required style="border-radius: 0 12px 12px 0;">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted text-uppercase">Email Identity</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0" style="border-radius: 12px 0 0 12px;"><i class="fas fa-envelope text-muted"></i></span>
+                            <input type="email" name="email" class="form-control bg-light border-0" placeholder="name@domain.com" required style="border-radius: 0 12px 12px 0;">
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <label class="form-label small fw-bold text-muted text-uppercase">Secure Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0" style="border-radius: 12px 0 0 12px;"><i class="fas fa-shield-halved text-muted"></i></span>
+                            <input type="password" name="password" class="form-control bg-light border-0" placeholder="••••••••" required style="border-radius: 0 12px 12px 0;">
+                        </div>
+                        <div class="form-text small mt-2">At least 8 characters recommended.</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-3 mb-4 shadow-sm">
+                        Create Account <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                    <div class="text-center">
+                        <p class="text-muted small mb-0">Already a member? <a href="{{ url_for('login') }}" class="text-primary fw-bold text-decoration-none">Sign in here</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
